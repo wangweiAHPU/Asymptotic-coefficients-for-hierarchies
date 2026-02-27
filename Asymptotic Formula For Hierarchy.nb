@@ -1,0 +1,348 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 14.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     11057,        338]
+NotebookOptionsPosition[     10437,        317]
+NotebookOutlinePosition[     10849,        334]
+CellTagsIndexPosition[     10806,        331]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Compute", "  ", "coefficients", " ", "c", " ", "and", " ", "rho", " ", 
+    "for", " ", "asymptotic", " ", "formula", " ", 
+    RowBox[{
+     RowBox[{"H_n", "^", 
+      RowBox[{"{", 
+       RowBox[{"(", "m", ")"}], "}"}]}], "\\", "sim"}], " ", "c", " ", 
+    RowBox[{
+     RowBox[{"(", "rho", ")"}], "^", 
+     RowBox[{"{", 
+      RowBox[{"-", "n"}], "}"}]}], " ", 
+    RowBox[{"n", "^", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "3"}], "/", "2"}], "}"}]}], "\[IndentingNewLine]", "for", 
+    " ", "the", " ", "paper", " ", 
+    RowBox[{"\"\<Almost all cographs have a cospectral mate\>\"", "[", 
+     RowBox[{"arXiv", ":", "2507.16730"}], "]"}]}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"m", "=", "0"}], ";"}], 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "m", " ", "can", " ", "be", " ", "0", " ", "or", " ", "any", " ", 
+      "positive", " ", "integer"}], " ", ">=", "2"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"m", "=", "9"}], ";", " ", 
+     RowBox[{"m", "=", "15"}], ";"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Nmax", "=", "50"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"Interatavely", " ", "compute", " ", 
+           RowBox[{"H", "^", 
+            RowBox[{"{", 
+             RowBox[{"(", "m"}]}]}]}], "}"}], "}"}], "_n", " ", "by", " ", 
+        "the", " ", "functional", " ", "equation", " ", "of", " ", 
+        RowBox[{"H", "^", 
+         RowBox[{"{", 
+          RowBox[{"(", "m"}]}]}]}], "}"}], "}"}], 
+     RowBox[{"(", "x", ")"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Hlist", "=", 
+     RowBox[{"ConstantArray", "[", 
+      RowBox[{"t", ",", "Nmax"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Hupto", "[", "s_", "]"}], ":=", 
+     RowBox[{"Sum", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Hlist", "[", 
+         RowBox[{"[", "i", "]"}], "]"}], "*", 
+        RowBox[{"x", "^", "i"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "1", ",", "s"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"n", "=", "1"}], ",", 
+      RowBox[{"n", "<=", "Nmax"}], ",", 
+      RowBox[{"n", "++"}], ",", "\n", "     ", 
+      RowBox[{
+       RowBox[{"Yseries", "=", 
+        RowBox[{"Sum", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Hupto", "[", 
+              RowBox[{"Floor", "[", 
+               RowBox[{"n", "/", "k"}], "]"}], "]"}], "/.", " ", 
+             RowBox[{"x", "->", 
+              RowBox[{"x", "^", "k"}]}]}], ")"}], "/", "k"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"aN", "=", 
+        RowBox[{"SeriesCoefficient", "[", 
+         RowBox[{
+          RowBox[{"x", "-", "1", "-", 
+           RowBox[{
+            RowBox[{"If", "[", 
+             RowBox[{
+              RowBox[{"m", "==", "0"}], ",", "0", ",", "1"}], "]"}], "*", 
+            RowBox[{"x", "^", "m"}]}], "+", 
+           RowBox[{"Exp", "[", "Yseries", "]"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "0", ",", "n"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"Hlist", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], "=", 
+        RowBox[{"t", "/.", 
+         RowBox[{
+          RowBox[{"Solve", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"2", "t"}], "-", "aN"}], "==", "0"}], ",", "t"}], "]"}],
+           "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}]}]}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"H", "[", "x_", "]"}], ":=", 
+     RowBox[{"Hlist", ".", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"x", "^", "n"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"n", ",", "1", ",", "Nmax"}], "}"}]}], "]"}]}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "OGF", " ", "of", " ", "H_n", " ", "truncated", " ", "at", " ", "order", 
+     " ", "n"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"HPrime", "[", "x_", "]"}], ":=", 
+     RowBox[{"1", "+", 
+      RowBox[{"Sum", "[", 
+       RowBox[{
+        RowBox[{"n", "*", 
+         RowBox[{"Hlist", "[", 
+          RowBox[{"[", "n", "]"}], "]"}], "*", 
+         RowBox[{"x", "^", 
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}]}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"n", ",", "2", ",", "Nmax"}], "}"}]}], "]"}]}]}], ";"}], 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"HPrime", "[", "x", "]"}], " ", "is", " ", "the", " ", 
+     "derivative", " ", "of", " ", 
+     RowBox[{"H", "[", "x", "]"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"eq", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Log", "[", "2", "]"}], "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "+", 
+          RowBox[{"z", "^", 
+           RowBox[{"(", 
+            RowBox[{"-", "1"}], ")"}]}], "-", 
+          RowBox[{
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"m", "==", "0"}], ",", "0", ",", "1"}], "]"}], "*", 
+           RowBox[{"z", "^", 
+            RowBox[{"(", 
+             RowBox[{"-", "m"}], ")"}]}]}]}], ")"}], "/", "2"}]}], "==", 
+      RowBox[{"Sum", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"H", "[", 
+          RowBox[{"z", "^", 
+           RowBox[{"(", 
+            RowBox[{"-", "k"}], ")"}]}], "]"}], "/", "k"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "2", ",", "Nmax"}], "}"}]}], "]"}]}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sol", "=", 
+     RowBox[{"FindRoot", "[", 
+      RowBox[{"eq", ",", 
+       RowBox[{"{", 
+        RowBox[{"z", ",", "3"}], "}"}], ",", 
+       RowBox[{"WorkingPrecision", "->", 
+        RowBox[{"Nmax", "+", "5"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"rho", "=", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{"z", "/.", " ", "sol"}], ")"}]}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"c", "=", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"1", "-", 
+        RowBox[{"m", "*", 
+         RowBox[{"rho", "^", 
+          RowBox[{"(", 
+           RowBox[{"m", "-", "1"}], ")"}]}]}], "+", 
+        RowBox[{"2", 
+         RowBox[{"Sum", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"HPrime", "[", 
+             RowBox[{"rho", "^", "k"}], "]"}], "*", 
+            RowBox[{"rho", "^", 
+             RowBox[{"(", 
+              RowBox[{"k", "-", "1"}], ")"}]}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"k", ",", "2", ",", "Nmax"}], "}"}]}], "]"}]}]}], "]"}], 
+      RowBox[{
+       RowBox[{"Sqrt", "[", "rho", "]"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", 
+         RowBox[{"Sqrt", "[", "Pi", "]"}]}], ")"}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<rho\>\"", ",", "m", ",", "\"\<=\>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"rho", ",", 
+        RowBox[{"{", 
+         RowBox[{"Infinity", ",", "16"}], "}"}]}], "]"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<c\>\"", ",", "m", ",", "\"\<=\>\"", ",", 
+      RowBox[{"NumberForm", "[", 
+       RowBox[{"c", ",", 
+        RowBox[{"{", 
+         RowBox[{"Infinity", ",", "16"}], "}"}]}], "]"}]}], "]"}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.981185734489216*^9, 3.981185803141264*^9}, {
+  3.981185847458637*^9, 3.981185860186901*^9}, {3.981185914000139*^9, 
+  3.9811859805531864`*^9}, {3.98118603211911*^9, 3.981186035112732*^9}, {
+  3.981186068668337*^9, 
+  3.98118609482292*^9}},ExpressionUUID->"488690d2-d7ce-c349-8b43-\
+9550e7424fef"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"rho\"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\"=\"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"0.2808326669842004\"\>",
+      ShowStringCharacters->False],
+     0.28083266698420035539318755911846335623129069539258290247455581958464159\
+604843`55.,
+     AutoDelete->True],
+    NumberForm[#, {
+      DirectedInfinity[1], 16}]& ]}],
+  SequenceForm["rho", 0, "=", 
+   NumberForm[
+   0.2808326669842003553931875591184633562312906953925829024745558195846415960\
+4843`55., {
+     DirectedInfinity[1], 16}]],
+  Editable->False]], "Print",
+ CellChangeTimes->{
+  3.9811856591916046`*^9, {3.9811857538647137`*^9, 3.9811858039978695`*^9}, 
+   3.9811860380868015`*^9},
+ CellLabel->
+  "\:6b63\:5728\:8ba1\:7b97In[54]:=",ExpressionUUID->"461f2e59-db3a-9f44-8ca2-\
+fe8029a38939"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"c\"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\"=\"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"0.2063814446007890\"\>",
+      ShowStringCharacters->False],
+     0.20638144460078903185013578703247257113007568067861631934937072004141757\
+775677`55.041861025493695,
+     AutoDelete->True],
+    NumberForm[#, {
+      DirectedInfinity[1], 16}]& ]}],
+  SequenceForm["c", 0, "=", 
+   NumberForm[
+   0.2063814446007890318501357870324725711300756806786163193493707200414175777\
+5677`55.041861025493695, {
+     DirectedInfinity[1], 16}]],
+  Editable->False]], "Print",
+ CellChangeTimes->{
+  3.9811856591916046`*^9, {3.9811857538647137`*^9, 3.9811858039978695`*^9}, 
+   3.9811860380905495`*^9},
+ CellLabel->
+  "\:6b63\:5728\:8ba1\:7b97In[54]:=",ExpressionUUID->"e43b70cb-c2dd-624e-bd6e-\
+df1386db6e5d"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1109, 621},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.0 for Microsoft Windows (64-bit) (2023\:5e7412\:670812\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"66f239e7-5c48-6446-a8c8-da9a90369ce2"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 8043, 237, 390, "Input",ExpressionUUID->"488690d2-d7ce-c349-8b43-9550e7424fef"],
+Cell[CellGroupData[{
+Cell[8648, 263, 866, 24, 22, "Print",ExpressionUUID->"461f2e59-db3a-9f44-8ca2-fe8029a38939"],
+Cell[9517, 289, 892, 24, 22, "Print",ExpressionUUID->"e43b70cb-c2dd-624e-bd6e-df1386db6e5d"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
